@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hamburgueria </title>
+    <style>
+        body{font-family: Arial, sans-serif; padding: 20px}
+        .resultado{ margin: 10px 0; padding: 20px;
+          background: #970505; border-radius: 5px;}
+    </style>
+</head>
+<body>
+    <h2>Hamburgueria Timão - 🍔🛒</h2>
+    <button onclick="adicionarItem('X-Burguer',18)">X-Burguer R$18</button>
+    <button onclick="adicionarItem('Batata-frita',15)">Batata-frita R$15</button>
+    <button onclick="adicionarItem('Clássico Sócrates Supremo',40)">Clássico Sócrates Supremo R$40</button>
+    <button onclick="adicionarItem('Cheddar mcMemphis',35)">Cheddar mcMemphis R$35</button>
+    <button onclick="adicionarItem('Combo Fiel',50)">Combo Fiel R$50</button>
+    <button onclick="adicionarItem('Arena Burguer',30)">Arena Burguer R$30</button>
+    <button onclick="adicionarItem('Coca-cola',6)">Coca-cola R$6</button>
+    <pre id="lista-carrinho"></pre>
+    <b id="total">Total: R$0,00</b>
+    <div id="resultado" clas="resultado"></div>
+
+    <script>
+        var carrinho = [];
+        function adicionarItem(nome, preco){
+            carrinho.push({nome:nome, preco:preco});
+            atualizarCarrinho();
+        }
+        function atualizarCarrinho(){
+            var total= 0;
+            var lista= "";
+            for (var i= 0; i <carrinho.length; i++){
+                total +=carrinho[i].preco;
+                lista +=carrinho[i].nome+ "-R$"+carrinho[i].preco.toFixed(2)+"\n";
+            }
+            document.getElementById("lista-carrinho").innerText=lista;
+            document.getElementById("total").innerText="Total:R$"+total.toFixed(2);
+        }
+    </script>
+</body>
+</html>
